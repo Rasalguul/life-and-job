@@ -1,161 +1,179 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
-body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:black;
-    color:white;
-    overflow-x:hidden;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: black;
+    color: white;
+    overflow-x: hidden;
 }
 
-/* NAVBAR */
 
-.navbar{
-    position:fixed;
-    top:0;
-    left:0;
-    width:100%;
-    padding:25px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    z-index:1000;
-    background:rgba(0,0,0,.3);
-    backdrop-filter:blur(10px);
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(0,0,0,.3);
+    backdrop-filter: blur(10px);
 }
 
-.logo{
-    font-weight:900;
-    letter-spacing:4px;
+.logo {
+    font-weight: 900;
+    letter-spacing: 4px;
 }
 
-.navbar ul{
-    display:flex;
-    list-style:none;
-    gap:30px;
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
 }
 
-.navbar a{
-    color:white;
-    text-decoration:none;
-    font-size:.9rem;
-    letter-spacing:2px;
-    transition:.3s;
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: .9rem;
+    letter-spacing: 2px;
+    transition: .3s;
 }
 
-.navbar a:hover{
-    opacity:.6;
+.navbar a:hover {
+    opacity: .6;
 }
 
-/* HERO */
 
-.hero{
-    height:100vh;
-    background:url("hero.jpg");
-    background-size:cover;
-    background-position:center 55%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    height: 100vh;
+    background: url("hero.jpg");
+    background-size: cover;
+    background-position: center 55%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:rgba(0,0,0,.45);
-    backdrop-filter:blur(2px);
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(2px);
 }
 
-.hero-content{
-    position:relative;
-    z-index:2;
-    text-align:center;
-    width:90%;
-    max-width:1400px;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 90%;
+    max-width: 1400px;
 }
 
-h1{
-    font-size:clamp(5rem,12vw,11rem);
-    letter-spacing:12px;
-    font-weight:900;
-    text-transform:uppercase;
-    text-shadow:0 0 30px rgba(0,0,0,.6);
-    animation:fadeUp 1.5s ease;
+h1 {
+    font-size: clamp(5rem,12vw,11rem);
+    letter-spacing: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 0 0 30px rgba(0,0,0,.6);
+    animation: fadeUp 1.5s ease;
 }
 
-.categories{
-    margin-top:25px;
+.categories {
+    margin-top: 25px;
 }
 
-.categories p{
-    font-size:1.2rem;
-    letter-spacing:6px;
-    margin:10px 0;
-    opacity:.9;
-    transition:.3s;
+.categories p {
+    font-size: 1.2rem;
+    letter-spacing: 6px;
+    margin: 10px 0;
+    opacity: .9;
+    transition: .3s;
 }
 
-.categories p:hover{
-    opacity:1;
-    transform:scale(1.05);
+.categories p:hover {
+    opacity: 1;
+    transform: scale(1.05);
 }
 
-.subtitle{
-    display:block;
-    margin-top:35px;
-    font-size:1rem;
-    opacity:.85;
-    letter-spacing:2px;
+.subtitle {
+    display: block;
+    margin-top: 35px;
+    font-size: 1rem;
+    opacity: .85;
+    letter-spacing: 2px;
 }
 
-.scroll{
-    margin-top:50px;
-    font-size:.9rem;
-    letter-spacing:4px;
-    opacity:.8;
+.scroll {
+    margin-top: 50px;
+    font-size: .9rem;
+    letter-spacing: 4px;
+    opacity: .8;
 }
 
-/* ANIMACIÓN */
 
-@keyframes fadeUp{
-    from{
-        opacity:0;
-        transform:translateY(80px);
+/* =========================
+   ANIMACION
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
     }
-    to{
-        opacity:1;
-        transform:translateY(0);
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
-/* SECCIONES */
+
+/* =========================
+   SECCIONES
+========================= */
 
 .about,
 .fitness,
 .model,
 .work,
 .experiences,
-.contact{
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    background:black;
-    color:white;
-    border-top:1px solid rgba(255,255,255,.08);
-    padding:120px 40px;
-    text-align:center;
+.contact {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    color: white;
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 120px 40px;
+    text-align: center;
 }
 
 .about h2,
@@ -163,12 +181,12 @@ h1{
 .model h2,
 .work h2,
 .experiences h2,
-.contact h2{
-    font-size:clamp(3rem,8vw,6rem);
-    letter-spacing:8px;
-    margin-bottom:25px;
-    font-weight:900;
-    text-transform:uppercase;
+.contact h2 {
+    font-size: clamp(3rem,8vw,6rem);
+    letter-spacing: 8px;
+    margin-bottom: 25px;
+    font-weight: 900;
+    text-transform: uppercase;
 }
 
 .about p,
@@ -176,214 +194,533 @@ h1{
 .model p,
 .work p,
 .experiences p,
-.contact p{
-    max-width:700px;
-    line-height:1.9;
-    font-size:1.1rem;
-    opacity:.8;
+.contact p {
+    max-width: 700px;
+    line-height: 1.9;
+    font-size: 1.1rem;
+    opacity: .8;
 }
 
-/* FITNESS */
 
-.fitness-photo{
-    width:100%;
-    max-width:900px;
-    margin:50px 0;
-    border-radius:10px;
-    filter:grayscale(100%);
-    transition:.5s;
+/* =========================
+   FITNESS
+========================= */
+
+.fitness-photo {
+    width: 100%;
+    max-width: 900px;
+    margin: 50px 0;
+    border-radius: 10px;
+    filter: grayscale(100%);
+    transition: .5s;
 }
 
-.fitness-photo:hover{
-    filter:grayscale(0%);
-    transform:scale(1.02);
+.fitness-photo:hover {
+    filter: grayscale(0%);
+    transform: scale(1.02);
 }
 
-.stats{
-    display:flex;
-    justify-content:center;
-    gap:80px;
-    flex-wrap:wrap;
-    margin-bottom:40px;
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
 }
 
-.stat{
-    text-align:center;
+.stat {
+    text-align: center;
 }
 
-.stat span{
-    display:block;
-    font-size:3rem;
-    font-weight:900;
-    letter-spacing:3px;
+.stat span {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 3px;
 }
 
-.stat p{
-    margin-top:10px;
-    letter-spacing:3px;
-    opacity:.7;
-    font-size:.9rem;
+.stat p {
+    margin-top: 10px;
+    letter-spacing: 3px;
+    opacity: .7;
+    font-size: .9rem;
 }
 
-/* MODEL GALLERY */
 
-.gallery{
-    width:100%;
-    max-width:1200px;
-    margin-top:50px;
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:15px;
+/* =========================
+   MODEL GALLERY
+========================= */
+
+.gallery {
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 15px;
 }
 
-.gallery img{
-    width:100%;
-    height:350px;
-    object-fit:cover;
-    border-radius:8px;
-    cursor:pointer;
-    filter:grayscale(100%);
-    transition:.4s;
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    filter: grayscale(100%);
+    transition: .4s;
 }
 
-.gallery img:hover{
-    filter:grayscale(0%);
-    transform:scale(1.03);
+.gallery img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.03);
 }
 
-/* EXPERIENCES - STORIES */
 
-.stories{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    flex-wrap:wrap;
-    margin:60px 0;
+/* =========================
+   STORIES
+========================= */
+
+.stories {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin: 60px 0;
 }
 
-.story{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:12px;
+.story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
 }
 
-.story-circle{
-    width:90px;
-    height:90px;
-    border-radius:50%;
-    border:2px solid white;
-    background:#111;
-    transition:.3s;
-    cursor:pointer;
+.story-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.3);
+    background: #111;
+    transition: .4s;
+    overflow: hidden;
+    position: relative;
 }
 
-.story-circle:hover{
-    transform:scale(1.08);
+.story-circle:hover {
+    transform: scale(1.1);
+    border-color: white;
 }
 
-.story span{
-    font-size:.8rem;
-    letter-spacing:2px;
+.story span {
+    font-size: .8rem;
+    letter-spacing: 2px;
 }
 
-/* EXPERIENCES - FEED */
 
-.feed{
-    width:100%;
-    max-width:900px;
+/* STORY VIDEO */
+
+.story-video-circle {
+    border: 2px solid white;
+    padding: 3px;
 }
 
-.post{
-    margin-bottom:80px;
-    border:1px solid rgba(255,255,255,.08);
-    background:#050505;
-    overflow:hidden;
+.story-video-circle video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
-.post-image{
-    width:100%;
-    height:500px;
-    background:#111;
+.story-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: 0 2px 8px black;
+    pointer-events: none;
 }
 
-.post-content{
-    padding:30px;
-    text-align:left;
+
+/* =========================
+   EXPERIENCES FEED
+========================= */
+
+.feed {
+    width: 100%;
+    max-width: 1000px;
 }
 
-.post-content h3{
-    font-size:1.5rem;
-    margin-bottom:10px;
-    letter-spacing:2px;
+.post {
+    margin-bottom: 80px;
+    border: 1px solid rgba(255,255,255,.1);
+    background: #080808;
+    overflow: hidden;
+    transition: .4s;
+    text-align: left;
 }
 
-.post-content p{
-    margin-bottom:15px;
+.post:hover {
+    border-color: rgba(255,255,255,.3);
+    transform: translateY(-5px);
 }
 
-/* LIGHTBOX */
-
-.lightbox{
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,.95);
-    justify-content:center;
-    align-items:center;
-    z-index:99999;
+.post-content {
+    padding: 35px;
+    text-align: left;
 }
 
-.lightbox img{
-    max-width:90%;
-    max-height:90%;
-    object-fit:contain;
+.post-category {
+    font-size: .75rem;
+    letter-spacing: 4px;
+    color: #999;
 }
 
-.close{
-    position:absolute;
-    top:20px;
-    right:40px;
-    color:white;
-    font-size:3rem;
-    cursor:pointer;
+.post-content h3 {
+    font-size: clamp(1.5rem,4vw,2.2rem);
+    margin: 15px 0;
+    letter-spacing: 3px;
+    font-weight: 900;
 }
 
-/* CATEGORY ALIEN */
-
-.about:nth-child(even),
-.model:nth-child(even),
-.experiences:nth-child(even){
-    background:#050505;
+.post-date {
+    font-size: .8rem !important;
+    letter-spacing: 3px;
+    color: #999;
+    margin-bottom: 20px;
 }
 
-/* RESPONSIVE */
+.post-content p {
+    max-width: 750px;
+    line-height: 1.8;
+}
 
-@media(max-width:768px){
 
-    .navbar{
-        padding:20px;
+/* =========================
+   LEG DAY VIDEO GALLERY
+========================= */
+
+.workout-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 20px;
+    padding: 0 25px 30px;
+}
+
+.workout-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+.workout-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: #000;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.workout-item span {
+    font-size: .8rem;
+    letter-spacing: 3px;
+    color: #aaa;
+    text-align: center;
+}
+
+
+/* =========================
+   SOCIAL LINKS
+========================= */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.social-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    font-weight: 700;
+    transition: .3s;
+    position: relative;
+}
+
+.social-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 1px;
+    background: white;
+    transition: .3s;
+}
+
+.social-links a:hover::after {
+    width: 100%;
+}
+
+.social-links a:hover {
+    opacity: .7;
+}
+
+
+/* =========================
+   IMAGE AND VIDEO LIGHTBOX
+========================= */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.97);
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+}
+
+#story-lightbox-video {
+    width: auto;
+    max-width: 90%;
+    max-height: 85vh;
+    background: black;
+    border-radius: 8px;
+}
+
+.close,
+.close-video {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 3rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 100001;
+    line-height: 1;
+}
+
+.close:hover,
+.close-video:hover {
+    opacity: .6;
+}
+
+
+/* =========================
+   ALTERNATE SECTIONS
+========================= */
+
+.about,
+.model,
+.experiences {
+    background: #050505;
+}
+
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 20px;
     }
 
-    .navbar ul{
-        gap:15px;
+    .navbar ul {
+        gap: 15px;
     }
 
-    .navbar a{
-        font-size:.7rem;
+    .navbar a {
+        font-size: .75rem;
     }
 
-    .story-circle{
-        width:70px;
-        height:70px;
+    .workout-gallery {
+        gap: 12px;
     }
 
-    .post-image{
-        height:300px;
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 18px 15px;
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .stats{
-        gap:40px;
+    .navbar ul {
+        width: 100%;
+        justify-content: center;
+        gap: 13px;
+        flex-wrap: wrap;
+    }
+
+    .navbar a {
+        font-size: .65rem;
+        letter-spacing: 1px;
+    }
+
+    .logo {
+        font-size: 1rem;
+    }
+
+    h1 {
+        font-size: clamp(3rem,12vw,6rem);
+        letter-spacing: 5px;
+    }
+
+    .categories p {
+        font-size: 1rem;
+    }
+
+    .about,
+    .fitness,
+    .model,
+    .work,
+    .experiences,
+    .contact {
+        padding: 110px 20px 70px;
+    }
+
+    .about h2,
+    .fitness h2,
+    .model h2,
+    .work h2,
+    .experiences h2,
+    .contact h2 {
+        font-size: clamp(2.5rem,10vw,4rem);
+        letter-spacing: 5px;
+    }
+
+    .stats {
+        gap: 35px;
+    }
+
+    .stat span {
+        font-size: 2.2rem;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .gallery img {
+        height: 250px;
+    }
+
+    .stories {
+        gap: 22px;
+        margin: 40px 0;
+    }
+
+    .story-circle {
+        width: 75px;
+        height: 75px;
+    }
+
+    .story span {
+        font-size: .7rem;
+    }
+
+    .post-content {
+        padding: 25px 20px;
+    }
+
+    .post-content h3 {
+        font-size: 1.5rem;
+    }
+
+    .workout-gallery {
+        grid-template-columns: 1fr;
+        padding: 0 15px 25px;
+        gap: 25px;
+    }
+
+    .workout-video {
+        max-height: 650px;
+    }
+
+    .social-links {
+        gap: 30px;
+    }
+
+    .social-links a {
+        font-size: .9rem;
+    }
+
+    #story-lightbox-video {
+        max-width: 100%;
+        max-height: 75vh;
+    }
+
+    .close,
+    .close-video {
+        top: 15px;
+        right: 20px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 400px) {
+
+    .navbar ul {
+        gap: 9px;
+    }
+
+    .navbar a {
+        font-size: .6rem;
+    }
+
+    .gallery img {
+        height: 190px;
+    }
+
+    .stats {
+        gap: 25px;
+    }
+
+    .stat span {
+        font-size: 1.8rem;
     }
 
 }
