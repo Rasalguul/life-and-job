@@ -3,10 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
     <title>Life & Job</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+    <!-- NAVBAR -->
 
     <nav class="navbar">
         <div class="logo">LIFE & JOB</div>
@@ -20,6 +24,7 @@
             <li><a href="#contact">CONTACT</a></li>
         </ul>
     </nav>
+
 
     <!-- HERO -->
 
@@ -50,6 +55,7 @@
 
     </section>
 
+
     <!-- ABOUT -->
 
     <section id="about" class="about">
@@ -66,13 +72,18 @@
 
     </section>
 
+
     <!-- FITNESS -->
 
     <section id="fitness" class="fitness">
 
         <h2>FITNESS</h2>
 
-        <img src="fitness.JPG" alt="Fitness" class="fitness-photo">
+        <img
+            src="fitness.JPG"
+            alt="Fitness"
+            class="fitness-photo"
+        >
 
         <div class="stats">
 
@@ -95,12 +106,15 @@
 
         <p>
             Disciplina, constancia y progreso.
-            El fitness forma parte de mi estilo de vida y de mi desarrollo personal.
-            Mi objetivo actual es alcanzar los 75 kg manteniendo una estética equilibrada,
+            El fitness forma parte de mi estilo de vida
+            y de mi desarrollo personal.
+            Mi objetivo actual es alcanzar los 75 kg
+            manteniendo una estética equilibrada,
             funcional y atlética.
         </p>
 
     </section>
+
 
     <!-- MODEL -->
 
@@ -110,16 +124,17 @@
 
         <div class="gallery">
 
-            <img src="model1.jpg" alt="Model">
-            <img src="model2.jpg" alt="Model">
-            <img src="model3.jpg" alt="Model">
-            <img src="model4.jpg" alt="Model">
-            <img src="model5.jpg" alt="Model">
-            <img src="model6.jpg" alt="Model">
+            <img src="model1.jpg" alt="Model 1">
+            <img src="model2.jpg" alt="Model 2">
+            <img src="model3.jpg" alt="Model 3">
+            <img src="model4.jpg" alt="Model 4">
+            <img src="model5.jpg" alt="Model 5">
+            <img src="model6.jpg" alt="Model 6">
 
         </div>
 
     </section>
+
 
     <!-- WORK -->
 
@@ -128,10 +143,12 @@
         <h2>WORK</h2>
 
         <p>
-            Logística, administración, deporte y experiencias profesionales que han marcado mi camino.
+            Logística, administración, deporte y experiencias
+            profesionales que han marcado mi camino.
         </p>
 
     </section>
+
 
     <!-- EXPERIENCES -->
 
@@ -139,12 +156,37 @@
 
         <h2>EXPERIENCES</h2>
 
+
+        <!-- STORIES -->
+
         <div class="stories">
 
-            <div class="story">
-                <div class="story-circle"></div>
+            <button
+                class="story"
+                type="button"
+                data-story-video="VID_20261113_051854_746.mp4"
+                aria-label="Ver historia de Fitness"
+            >
+
+                <div class="story-circle story-video-circle">
+
+                    <video
+                        src="VID_20261113_051854_746.mp4"
+                        muted
+                        loop
+                        autoplay
+                        playsinline
+                        preload="metadata"
+                    ></video>
+
+                    <span class="story-play">▶</span>
+
+                </div>
+
                 <span>FITNESS</span>
-            </div>
+
+            </button>
+
 
             <div class="story">
                 <div class="story-circle"></div>
@@ -173,38 +215,140 @@
 
         </div>
 
+
+        <!-- FEED -->
+
         <div class="feed">
 
-            <article class="post">
 
-                <div class="post-image"></div>
+            <!-- FIRST EXPERIENCE: LEG DAY -->
+
+            <article class="post" id="leg-day">
 
                 <div class="post-content">
-                    <h3>PRIMERA EXPERIENCIA</h3>
 
-                    <p>Fecha · Categoría</p>
+                    <span class="post-category">FITNESS / TRAINING</span>
+
+                    <h3>LEG DAY — PIERNA</h3>
+
+                    <p class="post-date">
+                        NOVIEMBRE 2026 · FITNESS
+                    </p>
 
                     <p>
-                        Aquí podrás añadir una experiencia,
-                        imágenes, vídeos o cualquier historia
-                        importante de tu evolución personal.
+                        Un entrenamiento más, un paso más hacia el objetivo.
+                        Trabajo, disciplina y constancia.
+                        Cada repetición cuenta.
                     </p>
+
+                </div>
+
+
+                <!-- VIDEOS -->
+
+                <div class="workout-gallery">
+
+                    <div class="workout-item">
+
+                        <video
+                            class="workout-video"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            <source
+                                src="VID_20261113_051854_746.mp4"
+                                type="video/mp4"
+                            >
+                            Tu navegador no admite vídeos.
+                        </video>
+
+                        <span>LEG DAY · 01</span>
+
+                    </div>
+
+
+                    <div class="workout-item">
+
+                        <video
+                            class="workout-video"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            <source
+                                src="VID_20261113_140752.mp4"
+                                type="video/mp4"
+                            >
+                            Tu navegador no admite vídeos.
+                        </video>
+
+                        <span>LEG DAY · 02</span>
+
+                    </div>
+
+
+                    <div class="workout-item">
+
+                        <video
+                            class="workout-video"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            <source
+                                src="VID_20261113_140916.mp4"
+                                type="video/mp4"
+                            >
+                            Tu navegador no admite vídeos.
+                        </video>
+
+                        <span>LEG DAY · 03</span>
+
+                    </div>
+
+
+                    <div class="workout-item">
+
+                        <video
+                            class="workout-video"
+                            controls
+                            playsinline
+                            preload="metadata"
+                        >
+                            <source
+                                src="VID_20261115_175519.mp4"
+                                type="video/mp4"
+                            >
+                            Tu navegador no admite vídeos.
+                        </video>
+
+                        <span>LEG DAY · 04</span>
+
+                    </div>
+
                 </div>
 
             </article>
 
+
+            <!-- FUTURE EXPERIENCES -->
+
             <article class="post">
 
-                <div class="post-image"></div>
-
                 <div class="post-content">
+
                     <h3>SEGUNDA EXPERIENCIA</h3>
 
-                    <p>Fecha · Categoría</p>
+                    <p class="post-date">
+                        PRÓXIMAMENTE
+                    </p>
 
                     <p>
-                        Espacio preparado para futuras publicaciones.
+                        Espacio preparado para futuras experiencias,
+                        fotografías y vídeos.
                     </p>
+
                 </div>
 
             </article>
@@ -213,49 +357,209 @@
 
     </section>
 
+
     <!-- CONTACT -->
 
     <section id="contact" class="contact">
 
         <h2>CONTACT</h2>
 
-        <p>
-            Instagram · GitHub · LinkedIn
-        </p>
+        <div class="social-links">
+
+            <a
+                href="https://github.com/Rasalguul"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GITHUB
+            </a>
+
+            <a
+                href="https://www.instagram.com/thommyco/?hl=es"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                INSTAGRAM
+            </a>
+
+            <a
+                href="https://www.linkedin.com/in/thomas-orozco-561079205/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LINKEDIN
+            </a>
+
+        </div>
 
     </section>
 
-    <!-- LIGHTBOX -->
+
+    <!-- IMAGE LIGHTBOX -->
 
     <div id="lightbox" class="lightbox">
-        <span class="close">&times;</span>
-        <img id="lightbox-img" src="" alt="">
+
+        <button class="close" type="button" aria-label="Cerrar">
+            &times;
+        </button>
+
+        <img id="lightbox-img" src="" alt="Imagen ampliada">
+
     </div>
+
+
+    <!-- VIDEO STORY LIGHTBOX -->
+
+    <div id="video-lightbox" class="lightbox">
+
+        <button
+            class="close-video"
+            type="button"
+            aria-label="Cerrar vídeo"
+        >
+            &times;
+        </button>
+
+        <video
+            id="story-lightbox-video"
+            controls
+            playsinline
+        ></video>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
 
     <script>
 
+        // IMAGE GALLERY
+
         const galleryImages = document.querySelectorAll('.gallery img');
+
         const lightbox = document.getElementById('lightbox');
+
         const lightboxImg = document.getElementById('lightbox-img');
+
         const closeBtn = document.querySelector('.close');
+
 
         galleryImages.forEach(img => {
 
             img.addEventListener('click', () => {
-                lightbox.style.display = 'flex';
+
                 lightboxImg.src = img.src;
+
+                lightbox.classList.add('active');
+
             });
 
         });
 
-        closeBtn.addEventListener('click', () => {
-            lightbox.style.display = 'none';
+
+        function closeImageLightbox() {
+
+            lightbox.classList.remove('active');
+
+            lightboxImg.src = '';
+
+        }
+
+
+        closeBtn.addEventListener('click', closeImageLightbox);
+
+
+        lightbox.addEventListener('click', event => {
+
+            if (event.target === lightbox) {
+                closeImageLightbox();
+            }
+
         });
 
-        lightbox.addEventListener('click', (e) => {
 
-            if(e.target === lightbox){
-                lightbox.style.display = 'none';
+        // FITNESS STORY VIDEO
+
+        const storyButton = document.querySelector('[data-story-video]');
+
+        const videoLightbox = document.getElementById('video-lightbox');
+
+        const storyVideo = document.getElementById('story-lightbox-video');
+
+        const closeVideoBtn = document.querySelector('.close-video');
+
+
+        storyButton.addEventListener('click', () => {
+
+            const videoSource = storyButton.dataset.storyVideo;
+
+            storyVideo.src = videoSource;
+
+            videoLightbox.classList.add('active');
+
+            storyVideo.play().catch(() => {});
+
+        });
+
+
+        function closeVideoLightbox() {
+
+            storyVideo.pause();
+
+            storyVideo.removeAttribute('src');
+
+            storyVideo.load();
+
+            videoLightbox.classList.remove('active');
+
+        }
+
+
+        closeVideoBtn.addEventListener('click', closeVideoLightbox);
+
+
+        videoLightbox.addEventListener('click', event => {
+
+            if (event.target === videoLightbox) {
+                closeVideoLightbox();
+            }
+
+        });
+
+
+        // PAUSE OTHER WORKOUT VIDEOS WHEN ONE STARTS
+
+        const workoutVideos = document.querySelectorAll('.workout-video');
+
+        workoutVideos.forEach(video => {
+
+            video.addEventListener('play', () => {
+
+                workoutVideos.forEach(otherVideo => {
+
+                    if (otherVideo !== video) {
+                        otherVideo.pause();
+                    }
+
+                });
+
+                storyVideo.pause();
+
+            });
+
+        });
+
+
+        // ESCAPE KEY
+
+        document.addEventListener('keydown', event => {
+
+            if (event.key === 'Escape') {
+
+                closeImageLightbox();
+
+                closeVideoLightbox();
+
             }
 
         });
