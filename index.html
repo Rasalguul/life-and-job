@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -29,11 +30,9 @@
     <!-- HERO -->
 
     <section class="hero">
-
         <div class="overlay"></div>
 
         <div class="hero-content">
-
             <h1>LIFE & JOB</h1>
 
             <div class="categories">
@@ -50,16 +49,13 @@
             <div class="scroll">
                 SCROLL ↓
             </div>
-
         </div>
-
     </section>
 
 
     <!-- ABOUT -->
 
     <section id="about" class="about">
-
         <h2>ABOUT ME</h2>
 
         <p>
@@ -69,7 +65,6 @@
             Life & Job es un diario visual de crecimiento,
             disciplina y experiencias.
         </p>
-
     </section>
 
 
@@ -223,8 +218,7 @@
                     aria-label="Contenido de la hoja de cálculo"
                 >
 
-                    <table id="excel-table">
-                    </table>
+                    <table id="excel-table"></table>
 
                 </div>
 
@@ -540,11 +534,8 @@
         ========================= */
 
         const galleryImages = document.querySelectorAll('.gallery img');
-
         const lightbox = document.getElementById('lightbox');
-
         const lightboxImg = document.getElementById('lightbox-img');
-
         const closeBtn = document.querySelector('.close');
 
 
@@ -553,7 +544,6 @@
             img.addEventListener('click', () => {
 
                 lightboxImg.src = img.src;
-
                 lightbox.classList.add('active');
 
             });
@@ -564,7 +554,6 @@
         function closeImageLightbox() {
 
             lightbox.classList.remove('active');
-
             lightboxImg.src = '';
 
         }
@@ -587,11 +576,8 @@
         ========================= */
 
         const storyButton = document.querySelector('[data-story-video]');
-
         const videoLightbox = document.getElementById('video-lightbox');
-
         const storyVideo = document.getElementById('story-lightbox-video');
-
         const closeVideoBtn = document.querySelector('.close-video');
 
 
@@ -664,30 +650,22 @@
 
 
         /*
-           EXCEL DOCUMENT LIST
+           DOCUMENTOS EXCEL PUBLICADOS
 
-           Añade aquí los Excel que quieras publicar.
+           Los archivos deben estar subidos a GitHub
+           en la misma carpeta que index.html.
 
-           Ejemplo:
-
-           {
-               name: "Mi documento",
-               url: "documentos/mi-documento.xlsx"
-           }
-
-           Los archivos deben estar subidos previamente a GitHub.
+           Para añadir otro Excel, incorpora otro objeto
+           dentro de este array.
         */
 
 
         const excelDocuments = [
 
-            // EJEMPLO:
-            // {
-            //     name: "Control de gastos",
-            //     url: "control-gastos.xlsx"
-            // },
-
-            // Añade aquí tus documentos.
+            {
+                name: "Mi rutina enero",
+                url: "mi rutina enero (1).xlsx"
+            }
 
         ];
 
@@ -741,7 +719,7 @@
             }
 
 
-            excelDocuments.forEach((document, index) => {
+            excelDocuments.forEach((excelDoc) => {
 
                 const button = document.createElement('button');
 
@@ -764,7 +742,7 @@
 
                 const title = document.createElement('strong');
 
-                title.textContent = document.name;
+                title.textContent = excelDoc.name;
 
 
                 const description = document.createElement('small');
@@ -793,7 +771,7 @@
 
                 button.addEventListener('click', () => {
 
-                    openExcelDocument(document);
+                    openExcelDocument(excelDoc);
 
                 });
 
@@ -809,17 +787,19 @@
            OPEN EXCEL FILE
         */
 
-        async function openExcelDocument(document) {
+        async function openExcelDocument(excelDoc) {
 
             excelDocumentList.hidden = true;
 
             excelReader.hidden = false;
 
-            excelFileName.textContent = document.name;
+            excelFileName.textContent = excelDoc.name;
 
             excelSheetTabs.innerHTML = '';
 
             excelTable.innerHTML = '';
+
+            excelStatus.classList.remove('excel-error');
 
             excelStatus.textContent = 'CARGANDO DOCUMENTO...';
 
@@ -837,13 +817,13 @@
                 }
 
 
-                const response = await fetch(document.url);
+                const response = await fetch(excelDoc.url);
 
 
                 if (!response.ok) {
 
                     throw new Error(
-                        'No se encuentra el archivo Excel. Comprueba su ruta en GitHub.'
+                        'No se encuentra el archivo Excel. Comprueba que está subido a GitHub y que su nombre coincide.'
                     );
 
                 }
@@ -869,12 +849,9 @@
 
                 currentWorkbook = workbook;
 
-
                 excelStatus.textContent = 'DOCUMENTO CARGADO';
 
-
                 renderExcelSheets(workbook);
-
 
                 renderExcelSheet(workbook.SheetNames[0]);
 
@@ -911,9 +888,7 @@
 
 
                 if (index === 0) {
-
                     tab.classList.add('active');
-
                 }
 
 
@@ -928,7 +903,6 @@
 
 
                     tab.classList.add('active');
-
 
                     renderExcelSheet(sheetName);
 
@@ -953,7 +927,6 @@
 
             const sheet = currentWorkbook.Sheets[sheetName];
 
-
             excelTable.innerHTML = '';
 
 
@@ -968,7 +941,6 @@
 
 
             const range = XLSX.utils.decode_range(sheet['!ref']);
-
 
             const thead = document.createElement('thead');
 
@@ -1043,12 +1015,10 @@
 
                     const td = document.createElement('td');
 
-
                     const cellAddress = XLSX.utils.encode_cell({
                         r: row,
                         c: column
                     });
-
 
                     const cell = sheet[cellAddress];
 
@@ -1135,4 +1105,5 @@
 
 </body>
 </html>
+
 
