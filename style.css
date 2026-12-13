@@ -1,3 +1,4 @@
+
 /* =========================
    GENERAL
 ========================= */
@@ -439,6 +440,329 @@ h1 {
 
 
 /* =========================
+   WORK - EXCEL VIEWER
+========================= */
+
+.excel-container {
+    width: 100%;
+    max-width: 1150px;
+    margin-top: 65px;
+    text-align: left;
+}
+
+.excel-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.excel-heading h3 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.excel-heading p {
+    font-size: .95rem;
+    opacity: .65;
+    margin: 0 auto;
+}
+
+
+/* DOCUMENT LIST */
+
+.excel-document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.excel-document {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 25px;
+    background: #080808;
+    color: white;
+    border: 1px solid rgba(255,255,255,.15);
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .3s;
+}
+
+.excel-document:hover {
+    background: #151515;
+    border-color: white;
+    transform: translateY(-2px);
+}
+
+.excel-document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.4);
+    font-size: .7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.excel-document-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.excel-document-info strong {
+    font-size: 1rem;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+.excel-document-info small {
+    color: #999;
+    font-size: .7rem;
+    letter-spacing: 2px;
+}
+
+.excel-document-arrow {
+    font-size: 1.5rem;
+    transition: .3s;
+}
+
+.excel-document:hover .excel-document-arrow {
+    transform: translateX(5px);
+}
+
+.excel-empty {
+    width: 100%;
+    padding: 35px 20px;
+    border: 1px dashed rgba(255,255,255,.2);
+    color: #888;
+    font-size: .8rem !important;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+
+/* EXCEL READER */
+
+.excel-reader {
+    width: 100%;
+    background: #080808;
+    border: 1px solid rgba(255,255,255,.18);
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.excel-reader[hidden],
+.excel-document-list[hidden] {
+    display: none !important;
+}
+
+.excel-reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.excel-reader-title {
+    min-width: 0;
+}
+
+.excel-label {
+    display: block;
+    color: #999;
+    font-size: .7rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.excel-reader-title h3 {
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+.excel-back {
+    padding: 12px 16px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.4);
+    color: white;
+    font-size: .7rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.excel-back:hover {
+    background: white;
+    color: black;
+}
+
+
+/* SHEET TABS */
+
+.excel-sheet-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    overflow-x: auto;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.excel-sheet-tab {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    background: #111;
+    color: #aaa;
+    border: 1px solid rgba(255,255,255,.15);
+    font-family: inherit;
+    font-size: .75rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.excel-sheet-tab:hover {
+    color: white;
+    border-color: white;
+}
+
+.excel-sheet-tab.active {
+    background: white;
+    color: black;
+    border-color: white;
+    font-weight: 900;
+}
+
+
+/* EXCEL TABLE CONTAINER */
+
+.excel-table-container {
+    width: 100%;
+    max-height: 600px;
+    overflow: auto;
+    background: #050505;
+    border: 1px solid rgba(255,255,255,.12);
+    scrollbar-width: thin;
+    scrollbar-color: #777 #111;
+}
+
+.excel-table-container::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.excel-table-container::-webkit-scrollbar-track {
+    background: #111;
+}
+
+.excel-table-container::-webkit-scrollbar-thumb {
+    background: #666;
+    border-radius: 5px;
+}
+
+.excel-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#excel-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: white;
+    font-size: .85rem;
+    text-align: left;
+}
+
+#excel-table th,
+#excel-table td {
+    min-width: 110px;
+    max-width: 300px;
+    padding: 12px 15px;
+    border-right: 1px solid rgba(255,255,255,.1);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+}
+
+#excel-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: #222;
+    color: white;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+#excel-table .excel-row-number {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    min-width: 50px;
+    max-width: 50px;
+    width: 50px;
+    background: #191919;
+    color: #aaa;
+    text-align: center;
+    font-size: .75rem;
+}
+
+#excel-table thead .excel-row-number {
+    z-index: 4;
+    background: #333;
+}
+
+#excel-table tbody tr:hover td {
+    background: #181818;
+}
+
+#excel-table tbody td {
+    background: #080808;
+}
+
+.excel-status {
+    margin-top: 15px;
+    font-size: .75rem !important;
+    letter-spacing: 2px;
+    color: #999;
+    text-align: left;
+}
+
+.excel-status.excel-error {
+    color: #ff7777;
+}
+
+.excel-readonly {
+    margin-top: 15px;
+    font-size: .65rem !important;
+    letter-spacing: 3px;
+    color: #777;
+    text-align: center;
+}
+
+
+/* =========================
    SOCIAL LINKS
 ========================= */
 
@@ -694,6 +1018,73 @@ h1 {
         right: 20px;
     }
 
+
+    /* EXCEL MOBILE */
+
+    .excel-container {
+        margin-top: 45px;
+    }
+
+    .excel-heading h3 {
+        font-size: 1.2rem;
+        letter-spacing: 3px;
+    }
+
+    .excel-document {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .excel-document-icon {
+        width: 45px;
+        height: 45px;
+        font-size: .65rem;
+    }
+
+    .excel-document-info strong {
+        font-size: .85rem;
+    }
+
+    .excel-document-info small {
+        font-size: .6rem;
+    }
+
+    .excel-reader {
+        padding: 15px;
+    }
+
+    .excel-reader-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .excel-back {
+        width: 100%;
+        text-align: center;
+    }
+
+    .excel-sheet-tabs {
+        flex-wrap: nowrap;
+    }
+
+    .excel-sheet-tab {
+        padding: 11px 15px;
+    }
+
+    .excel-table-container {
+        max-height: 500px;
+    }
+
+    #excel-table {
+        font-size: .75rem;
+    }
+
+    #excel-table th,
+    #excel-table td {
+        min-width: 95px;
+        padding: 10px;
+    }
+
 }
 
 
@@ -723,4 +1114,14 @@ h1 {
         font-size: 1.8rem;
     }
 
+    .excel-reader-title h3 {
+        font-size: 1.05rem;
+    }
+
+    .excel-document {
+        gap: 10px;
+        padding: 12px;
+    }
+
 }
+
