@@ -98,13 +98,12 @@ body {
     position: relative;
     display: block;
     width: auto;
-    height: 85vh;
+    height: 75vh;
     max-width: 90vw;
     object-fit: contain;
     object-position: center;
     opacity: 1;
 }
-
 
 /* DARK OVERLAY */
 
@@ -112,11 +111,10 @@ body {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: rgba(0,0,0,.45);
-    backdrop-filter: blur(2px);
+    background: rgba(0,0,0,.25);
+    backdrop-filter: none;
     pointer-events: none;
 }
-
 
 /* HERO CONTENT */
 
