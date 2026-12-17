@@ -64,28 +64,62 @@ body {
 
 
 /* =========================
-   HERO
+   HERO / IMAGE CAROUSEL
 ========================= */
 
 .hero {
     height: 100vh;
-    background: url("hero.jpg");
-    background-size: cover;
-    background-position: center 55%;
+    min-height: 600px;
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
     overflow: hidden;
+    background: #000;
 }
 
-.hero::before {
-    content: "";
+/* CONTENEDOR DE IMÁGENES */
+
+.hero-slides {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* IMÁGENES DEL CARRUSEL */
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* IMAGEN ACTIVA */
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+/* CAPA OSCURA Y DESENFOQUE */
+
+.hero .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     background: rgba(0,0,0,.45);
     backdrop-filter: blur(2px);
+    pointer-events: none;
 }
+
+/* CONTENIDO DE PORTADA */
 
 .hero-content {
     position: relative;
@@ -866,8 +900,6 @@ h1 {
 .experiences {
     background: #050505;
 }
-
-
 /* =========================
    RESPONSIVE TABLET
 ========================= */
@@ -921,6 +953,17 @@ h1 {
         font-size: 1rem;
     }
 
+
+    /* HERO MOBILE */
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .hero-slide {
+        object-position: center center;
+    }
+
     h1 {
         font-size: clamp(3rem,12vw,6rem);
         letter-spacing: 5px;
@@ -929,6 +972,9 @@ h1 {
     .categories p {
         font-size: 1rem;
     }
+
+
+    /* SECTIONS */
 
     .about,
     .fitness,
@@ -949,6 +995,9 @@ h1 {
         letter-spacing: 5px;
     }
 
+
+    /* FITNESS */
+
     .stats {
         gap: 35px;
     }
@@ -956,6 +1005,9 @@ h1 {
     .stat span {
         font-size: 2.2rem;
     }
+
+
+    /* MODEL */
 
     .gallery {
         grid-template-columns: repeat(2,minmax(0,1fr));
@@ -965,6 +1017,9 @@ h1 {
     .gallery img {
         height: 250px;
     }
+
+
+    /* STORIES */
 
     .stories {
         gap: 22px;
@@ -979,6 +1034,9 @@ h1 {
     .story span {
         font-size: .7rem;
     }
+
+
+    /* EXPERIENCES */
 
     .post-content {
         padding: 25px 20px;
@@ -998,6 +1056,9 @@ h1 {
         max-height: 650px;
     }
 
+
+    /* CONTACT */
+
     .social-links {
         gap: 30px;
     }
@@ -1005,6 +1066,9 @@ h1 {
     .social-links a {
         font-size: .9rem;
     }
+
+
+    /* LIGHTBOX */
 
     #story-lightbox-video {
         max-width: 100%;
@@ -1123,4 +1187,3 @@ h1 {
     }
 
 }
-
