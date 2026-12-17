@@ -97,9 +97,9 @@ body {
 .hero-slide {
     position: relative;
     display: block;
-    width: 45%;
-    height: auto;
-    max-height: 65vh;
+    width: auto;
+    height: 85vh;
+    max-width: 90vw;
     object-fit: contain;
     object-position: center;
     opacity: 1;
