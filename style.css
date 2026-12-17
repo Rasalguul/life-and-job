@@ -79,14 +79,13 @@ body {
 }
 
 .hero-slide {
-    width: 80%;
-    height: 80%;
+    width: 55%;
+    height: 55%;
     object-fit: contain;
     object-position: center;
     opacity: 1;
     transition: none;
 }
-
 /* IMÁGENES DEL CARRUSEL */
 
 .hero-slide {
