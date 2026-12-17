@@ -26,19 +26,21 @@
     </nav>
 
 
-    <!-- HERO / IMAGE CAROUSEL -->
+    <!-- HERO -->
 
-   <section class="hero">
-    <div class="hero-slides">
-        <img src="hero3.jpg" alt="Life & Job portada" class="hero-slide active">
-    </div>
+    <section class="hero">
 
-    <div class="overlay"></div>
+        <div class="hero-slides">
+            <img
+                src="hero3.jpg"
+                alt="Life & Job portada"
+                class="hero-slide"
+            >
+        </div>
 
-    <div class="hero-content">
-        <!-- Conserva aquí tu título, categorías y demás contenido actual -->
-    </div>
-</section>
+        <div class="overlay"></div>
+
+        <div class="hero-content">
 
             <h1>LIFE & JOB</h1>
 
@@ -535,30 +537,6 @@
     <!-- JAVASCRIPT -->
 
     <script>
-
-        /* =========================
-           HERO IMAGE CAROUSEL
-        ========================= */
-
-        const heroSlides = document.querySelectorAll('.hero-slide');
-
-        let currentHeroSlide = 0;
-
-        if (heroSlides.length > 1) {
-
-            setInterval(() => {
-
-                heroSlides[currentHeroSlide].classList.remove('active');
-
-                currentHeroSlide =
-                    (currentHeroSlide + 1) % heroSlides.length;
-
-                heroSlides[currentHeroSlide].classList.add('active');
-
-            }, 6000);
-
-        }
-
 
         /* =========================
            IMAGE GALLERY
