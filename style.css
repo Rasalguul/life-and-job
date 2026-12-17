@@ -64,8 +64,23 @@ body {
 
 
 /* =========================
-   HERO / IMAGE CAROUSEL
+   HERO
 ========================= */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: black;
+}
+
+
+/* HERO IMAGE */
 
 .hero-slides {
     position: absolute;
@@ -76,36 +91,22 @@ body {
     justify-content: center;
     align-items: center;
     z-index: 0;
+    overflow: hidden;
 }
 
 .hero-slide {
-    width: 55%;
-    height: 55%;
+    position: relative;
+    display: block;
+    width: 45%;
+    height: auto;
+    max-height: 65vh;
     object-fit: contain;
     object-position: center;
     opacity: 1;
-    transition: none;
-}
-/* IMÁGENES DEL CARRUSEL */
-
-.hero-slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 55%;
-    opacity: 0;
-    transition: opacity 1.5s ease-in-out;
 }
 
-/* IMAGEN ACTIVA */
 
-.hero-slide.active {
-    opacity: 1;
-}
-
-/* CAPA OSCURA Y DESENFOQUE */
+/* DARK OVERLAY */
 
 .hero .overlay {
     position: absolute;
@@ -116,7 +117,8 @@ body {
     pointer-events: none;
 }
 
-/* CONTENIDO DE PORTADA */
+
+/* HERO CONTENT */
 
 .hero-content {
     position: relative;
@@ -790,8 +792,6 @@ h1 {
     color: #777;
     text-align: center;
 }
-
-
 /* =========================
    SOCIAL LINKS
 ========================= */
@@ -897,6 +897,8 @@ h1 {
 .experiences {
     background: #050505;
 }
+
+
 /* =========================
    RESPONSIVE TABLET
 ========================= */
@@ -958,7 +960,9 @@ h1 {
     }
 
     .hero-slide {
-        object-position: center center;
+        width: 70%;
+        max-height: 50vh;
+        object-position: center;
     }
 
     h1 {
